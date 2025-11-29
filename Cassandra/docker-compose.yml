@@ -1,0 +1,20 @@
+services:
+  cassandra:
+    image: cassandra:5.0
+    container_name: cassandra
+    ports:
+      - "9042:9042"   # CQL (Cassandra Query Language) port
+      - "7000:7000"   # intra-node communication
+      - "7001:7001"   # TLS intra-node
+      - "7199:7199"   # JMX monitoring
+      - "9160:9160"   # Thrift (legacy)
+    environment:
+      CASSANDRA_CLUSTER_NAME: "TestCluster"
+      CASSANDRA_KEYSPACE: "test_keyspace"
+      CASSANDRA_PASSWORD_SEEDER: "cassandra"   # optional, for demo
+      CASSANDRA_START_RPC: "true"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
+volumes:
+  cassandra_data:
