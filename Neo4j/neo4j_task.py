@@ -1,4 +1,7 @@
 from neo4j import GraphDatabase
+import warnings
+
+warnings.filterwarnings('ignore', message='.*property names.*')
 
 # Connection details
 URI = "bolt://localhost:7687"

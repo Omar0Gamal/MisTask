@@ -83,7 +83,5 @@ rows = session.execute("SELECT * FROM enrollments")
 for row in rows:
     print(f"Student ID: {row.student_id}, Course ID: {row.course_id}, Name: {row.student_name}, Grade: {row.grade}")
 
-print("\n✓ Part 1 (IDE) completed successfully!")
-
 # Close connection
 cluster.shutdown()

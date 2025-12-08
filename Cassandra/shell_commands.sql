@@ -1,8 +1,3 @@
--- Part 2: Shell Commands
-
--- Select specific rows in descending order based on partition key (student_id)
--- Note: In Cassandra, we can only order by clustering columns within a partition
--- To get descending order of course_id within each student_id:
 SELECT * FROM student_db.enrollments WHERE student_id = 1 ORDER BY course_id DESC;
 SELECT * FROM student_db.enrollments WHERE student_id = 2 ORDER BY course_id DESC;
 
